@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section section-contact container-shell" aria-labelledby="contact-title">
       <SectionHeading
-        id="contact-title" index="04" eyebrow="CONNECT" title="Let's build something meaningful."
+        id="contact-title" index="05" eyebrow="CONNECT" title="Let's build something meaningful."
         description="Have a project, opportunity, or interesting engineering challenge? I'd love to hear about it." />
       <div className="contact-grid" data-reveal>
         <div className="contact-aside">

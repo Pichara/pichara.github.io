@@ -120,6 +120,33 @@ export type Project = {
   internal?: boolean;
 };
 
+export type Tool = {
+  name: string;
+  description: string;
+  stack: string[];
+  link: string;
+  /** True when `link` is an internal app route (same tab, no target _blank). */
+  internal?: boolean;
+  /** Shown as a badge when present. */
+  status?: "Live";
+};
+
+/**
+ * Live apps that run entirely in the browser. Adding a tool here adds a card
+ * to the Tools section — no other change needed.
+ */
+export const tools: Tool[] = [
+  {
+    name: "Pichara Diagram Studio",
+    description:
+      "Browser-based diagram editor in the Lucidchart / draw.io style. Flowcharts, architecture and UML diagrams that run 100% in the browser — no backend, no account.",
+    stack: ["React", "TypeScript", "React Flow"],
+    link: "/diagram",
+    internal: true,
+    status: "Live"
+  }
+];
+
 export const projects: Project[] = [
   {
     name: "Pichara Diagram Studio",

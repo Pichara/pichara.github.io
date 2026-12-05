@@ -160,6 +160,8 @@ img { display: block; max-width: 100%; }
 .project-content > p { margin: 11px 0 22px; color: #afc1b4; line-height: 1.75; font-size: 13px; min-height: 45px; }
 .project-stack { display: flex; gap: 8px; flex-wrap: wrap; }
 .project-stack span { font: 500 10px "IBM Plex Mono", monospace; color: #a7c8ae; border: 1px solid rgba(117, 207, 139, .15); border-radius: 5px; padding: 7px 10px; background: rgba(29, 65, 36, .3); }
+.tool-status { display: inline-flex; align-items: center; gap: 7px; flex: none; font: 600 10px "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #7bff9e; border: 1px solid rgba(111, 250, 136, .36); border-radius: 5px; padding: 7px 10px; background: rgba(29, 65, 36, .3); }
+.tool-cta { margin-top: 22px; }
 .more-work { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0; margin-top: 27px; border-top: 1px solid var(--line); }
 .more-work p { color: #afc5b5; font-size: 13px; margin: 0; }
 .more-work a { display: inline-flex; align-items: center; gap: 8px; color: #9ff9b9; font-size: 13px; font-weight: 650; }
