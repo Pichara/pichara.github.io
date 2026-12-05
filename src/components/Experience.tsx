@@ -25,7 +25,7 @@ export default function Experience() {
           </article>
         ))}
       </div>
-      <a className="section-outbound" href="https://www.linkedin.com/in/rodrigo-pichara-gomes-a6202a27b/" target="_blank" rel="noopener noreferrer">
+      <a className="section-outbound" href="https://www.linkedin.com/in/rodrigo-pichara-a6202a27b/" target="_blank" rel="noopener noreferrer">
         See more on LinkedIn <span aria-hidden="true">↗</span>
       </a>
     </section>

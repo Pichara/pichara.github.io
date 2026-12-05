@@ -1,5 +1,6 @@
 import { profile } from "../data";
 import { IconGithub, IconLinkedIn, IconArrowUpRight } from "./Icons";
+import Terminal from "./terminal/Terminal";
 
 export default function Hero() {
   return (
@@ -36,21 +37,7 @@ export default function Hero() {
           <span>~/pichara/portfolio</span>
           <span className="terminal-status"><span aria-hidden="true">●</span> online</span>
         </div>
-        <div className="terminal-body">
-          <p><span className="terminal-prompt">➜</span> <span className="terminal-command">whoami</span></p>
-          <p className="terminal-result">{profile.name}</p>
-          <p className="terminal-gap"><span className="terminal-prompt">➜</span> <span className="terminal-command">cat focus.json</span></p>
-          <div className="terminal-code" aria-hidden="true">
-            <div><span className="syntax-bracket">{"{"}</span></div>
-            <div>&nbsp;&nbsp;<span className="syntax-key">"role"</span>: <span className="syntax-value">"Software Developer"</span>,</div>
-            <div>&nbsp;&nbsp;<span className="syntax-key">"stack"</span>: [<span className="syntax-value">"C#"</span>, <span className="syntax-value">"Python"</span>, <span className="syntax-value">"React"</span>],</div>
-            <div>&nbsp;&nbsp;<span className="syntax-key">"interests"</span>: [</div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="syntax-value">"Security"</span>, <span className="syntax-value">"AI"</span>, <span className="syntax-value">"Systems"</span></div>
-            <div>&nbsp;&nbsp;]</div>
-            <div><span className="syntax-bracket">{"}"}</span></div>
-          </div>
-          <p className="terminal-gap"><span className="terminal-prompt">➜</span> <span className="terminal-cursor" aria-hidden="true">▍</span></p>
-        </div>
+        <Terminal />
         <div className="terminal-footer">
           <span><span className="terminal-footer-dot" /> BUILD. BREAK. LEARN. REPEAT.</span>
           <span>v2026.11</span>
