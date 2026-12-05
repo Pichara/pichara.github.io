@@ -30,6 +30,7 @@ flowchart LR
 - **Data:** `src/data.ts` — static profile, timeline, project, and tool data
 - **Styling:** `src/index.css` — dark-green Matrix-inspired theme
 - **Animation:** `src/effects/` — Matrix digital rain engine
+- **Hero terminal:** `src/components/terminal/` handles shell commands and the hidden Quantum Root Key game. Game input is handled by its own rules until the round ends or the player quits.
 
 ### Diagram Studio (new)
 
@@ -46,6 +47,14 @@ The site router lazy-loads the JWT Inspector from `src/MiniTools/` at
 `tools` array in `src/data.ts`. The browser decodes the token and uses
 Web Crypto for optional HS256 signature verification. Token and secret are
 held in component state for the active inspector session.
+
+### Arcade
+
+The portfolio renders `src/Arcade/` inline at the `#arcade` anchor between
+Tools and Contact. Snake, 2048, Tetris, Memory, and Typing Test keep their
+current runs in component state and store separate best scores in
+LocalStorage. The game rules run independently of React and are exercised
+by the Node test suite.
 
 The site router connects the portfolio, Diagram Studio, and MiniTools. Each feature module owns its components and domain logic.
 

@@ -168,6 +168,13 @@ test("theme says matrix is the only theme", () => {
   assert.match(textOf(parseCommand("theme", ctx()))[0], /matrix/);
 });
 
+test("game starts Quantum Root Key as a hidden command", () => {
+  const result = parseCommand("  GAME  ", ctx());
+  assert.deepEqual(result.action, { type: "start-game" });
+  assert.match(textOf(result).join(" "), /Quantum Root Key.*7 tries.*quit/);
+  assert.ok(!COMMAND_NAMES.includes("game"));
+});
+
 test("unknown command returns the friendly hint, never a bare error", () => {
   const lines = textOf(parseCommand("frobnicate", ctx()));
   assert.equal(lines.length, 1);

@@ -8,6 +8,8 @@
  * a fixture with the same shape.
  */
 
+import { QUANTUM_ROOT_KEY_INTRO } from "./quantum-root-key.ts";
+
 export type TerminalLine =
   | { kind: "text"; text: string }
   | { kind: "link"; label: string; href: string; internal: boolean };
@@ -15,7 +17,8 @@ export type TerminalLine =
 export type TerminalAction =
   | { type: "navigate"; to: string }
   | { type: "open"; href: string }
-  | { type: "clear" };
+  | { type: "clear" }
+  | { type: "start-game" };
 
 export type CommandResult = {
   lines: TerminalLine[];
@@ -72,7 +75,7 @@ const link = (label: string, href: string, internal = false): TerminalLine => ({
 const result = (lines: TerminalLine[], action?: TerminalAction): CommandResult =>
   action === undefined ? { lines } : { lines, action };
 
-/** Short description of every command, used by `help` and by Tab completion. */
+/** Public commands shown by `help` and Tab completion. */
 export const COMMANDS: { name: string; description: string }[] = [
   { name: "help", description: "list all commands" },
   { name: "whoami", description: "who is Rodrigo?" },
@@ -138,7 +141,7 @@ function findProject(data: PortfolioData, arg: string): { project: PortfolioData
 
 /**
  * Parse one raw input line and return the output lines plus, optionally,
- * an action the component should perform (navigate / open a link / clear).
+ * an action the component should perform.
  * Never throws for unknown input — unknown commands get a friendly hint.
  */
 export function parseCommand(raw: string, context: CommandContext): CommandResult {
@@ -330,6 +333,9 @@ export function parseCommand(raw: string, context: CommandContext): CommandResul
 
     case "theme":
       return result([text("matrix — green on black. the only theme here.")]);
+
+    case "game":
+      return result(QUANTUM_ROOT_KEY_INTRO.map(text), { type: "start-game" });
 
     default:
       return result([

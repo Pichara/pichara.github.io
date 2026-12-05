@@ -50,6 +50,7 @@ pichara.github.io/
 │   ├── effects/                   # Matrix rain animation engine
 │   ├── assets/                    # Portfolio images and SVGs
 │   ├── MiniTools/                 # Client-side tools (JWT Inspector at /tools/jwt)
+│   ├── Arcade/                    # Inline games and local best scores on the portfolio
 │   └── PicharaStudio/            # ← Diagram Studio feature module
 │       ├── types/                 # Domain model type definitions
 │       ├── constants/             # Default values and configuration
@@ -82,6 +83,12 @@ JWT Inspector is lazy-loaded at `/tools/jwt` and its portfolio card is
 configured in the `tools` array in `src/data.ts`. Token decoding and optional
 HS256 verification run in the browser. Keep the pasted token and signing
 secret in memory for the active inspector session.
+
+Arcade games live in the self-contained `src/Arcade/` feature module. The
+portfolio embeds the Arcade section between Tools and Contact. `components/`
+renders the games, `services/` contains game rules and score storage, and
+`hooks/` connects shared score persistence to React. Each game keeps its own
+best score in browser LocalStorage.
 
 ### Responsibilities by Directory
 

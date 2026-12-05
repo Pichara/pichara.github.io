@@ -8,6 +8,7 @@ import About from "./components/About";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Tools from "./components/Tools";
+import Arcade from "./Arcade";
 import Contact from "./components/Contact";
 
 export default function App() {
@@ -59,6 +60,7 @@ export default function App() {
             <Experience />
             <Projects />
             <Tools />
+            <Arcade />
             <Contact />
           </div>
         </main>

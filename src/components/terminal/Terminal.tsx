@@ -5,9 +5,11 @@ import {
   BANNER_LINES,
   COMMAND_NAMES,
   parseCommand,
+  type CommandResult,
   type PortfolioData,
   type TerminalLine,
 } from "./commands";
+import { createQuantumRootKey, playQuantumRootKey, type QuantumRootKeyState } from "./quantum-root-key";
 
 /** Max transcript entries kept in state, to bound memory on long sessions. */
 const MAX_ENTRIES = 200;
@@ -78,6 +80,7 @@ export default function Terminal() {
   const navigate = useNavigate();
   const [entries, setEntries] = useState<Entry[]>(bootEntries);
   const [value, setValue] = useState("");
+  const [game, setGame] = useState<QuantumRootKeyState | null>(null);
   const [history, setHistory] = useState<string[]>([]);
   // Index into `history` while browsing with Up/Down; null = not browsing.
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
@@ -107,13 +110,18 @@ export default function Terminal() {
       if (command === "") {
         return;
       }
-      const nextHistory = [...history, command];
-      setHistory(nextHistory);
+      const nextHistory = game ? history : [...history, command];
+      if (!game) setHistory(nextHistory);
       setHistoryIndex(null);
       setTabMatches([]);
       setTabIndex(-1);
 
-      const { lines, action } = parseCommand(command, { history: nextHistory, data: DATA });
+      const turn = game && playQuantumRootKey(game, command);
+      const output: CommandResult = turn
+        ? { lines: [{ kind: "text", text: turn.message }] }
+        : parseCommand(command, { history: nextHistory, data: DATA });
+      const { lines, action } = output;
+      if (turn) setGame(turn.game);
 
       if (action?.type === "clear") {
         setEntries([]);
@@ -132,9 +140,11 @@ export default function Terminal() {
         navigate(action.to);
       } else if (action?.type === "open") {
         window.open(action.href, "_blank", "noopener,noreferrer");
+      } else if (action?.type === "start-game") {
+        setGame(createQuantumRootKey(Math.random()));
       }
     },
-    [history, navigate],
+    [game, history, navigate],
   );
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -152,6 +162,8 @@ export default function Terminal() {
       setTabIndex(-1);
       return;
     }
+
+    if (game) return;
 
     if (event.key === "ArrowUp") {
       event.preventDefault();
@@ -233,7 +245,7 @@ export default function Terminal() {
         );
       })}
       <p className="terminal-input-line">
-        <span className="terminal-prompt">➜</span>{" "}
+        <span className="terminal-prompt">{game ? "key›" : "➜"}</span>{" "}
         <input
           ref={inputRef}
           className="terminal-input"
@@ -250,7 +262,9 @@ export default function Terminal() {
             setTabIndex(-1);
           }}
           onKeyDown={handleKeyDown}
-          aria-label="Terminal input — type a command, Enter to run, type help for commands"
+          aria-label={game
+            ? "Quantum Root Key input. Enter a guess or type quit."
+            : "Terminal input — type a command, Enter to run, type help for commands"}
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"
