@@ -1,10 +1,7 @@
 import diagramStudio from "./assets/project-diagram-studio.svg";
 import vidaViva from "./assets/project-vida-viva.svg";
 import autoHighlights from "./assets/project-autohighlights.svg";
-import lanMessaging from "./assets/project-lan.svg";
-import lockText from "./assets/project-locktext.svg";
 import conhacks from "./assets/project-conhacks.svg";
-import librarySystem from "./assets/project-library.svg";
 
 export const profile = {
   name: "Rodrigo Pichara Gomes",
@@ -184,30 +181,6 @@ export const projects: Project[] = [
     stack: ["Python", "Playwright", "Selenium", "MoviePy"],
     link: "https://github.com/Pichara/AutoHighlights",
     image: autoHighlights
-  },
-  {
-    name: "OOP-Project (LAN Messaging)",
-    description:
-      "LAN-based messaging system demonstrating TCP/IP communication with a WPF desktop UI.",
-    stack: ["C#", "WPF", "TCP/IP"],
-    link: "https://github.com/Pichara/OOP-Project",
-    image: lanMessaging
-  },
-  {
-    name: "LockText",
-    description:
-      "Caesar cipher utility with encrypt, decrypt, and brute-force capabilities in a Kivy UI.",
-    stack: ["Python", "Kivy"],
-    link: "https://github.com/Pichara/LockText",
-    image: lockText
-  },
-  {
-    name: "Library System",
-    description:
-      "Data structures project implementing a library management system with linked lists, hash tables, and BSTs.",
-    stack: ["C", "Data Structures"],
-    link: "https://github.com/Pichara",
-    image: librarySystem
   },
   {
     name: "ConHacks 2025 – AI Lab Report Analyzer",
