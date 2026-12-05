@@ -2,6 +2,7 @@ import diagramStudio from "./assets/project-diagram-studio.svg";
 import vidaViva from "./assets/project-vida-viva.svg";
 import autoHighlights from "./assets/project-autohighlights.svg";
 import conhacks from "./assets/project-conhacks.svg";
+import games from "./assets/project-games.svg";
 
 export const profile = {
   name: "Rodrigo Pichara Gomes",
@@ -164,6 +165,14 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "React Flow"],
     link: "/diagram",
     image: diagramStudio,
+    internal: true
+  },
+  {
+    name: "Games",
+    description: "Play Snake, 2048, Tetris, Memory, and Typing Test. Pick a game and chase your best score.",
+    stack: ["React", "TypeScript", "LocalStorage"],
+    link: "/Games",
+    image: games,
     internal: true
   },
   {

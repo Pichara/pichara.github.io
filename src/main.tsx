@@ -11,6 +11,7 @@ const DiagramStudio = lazy(
   () => import("./PicharaStudio/components/DiagramStudio")
 );
 const JwtInspector = lazy(() => import("./MiniTools"));
+const Games = lazy(() => import("./Games"));
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -47,6 +48,14 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               }
             >
               <JwtInspector />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/Games/*"
+          element={
+            <Suspense fallback={<div className="studio-loading" role="status">Loading games…</div>}>
+              <Games />
             </Suspense>
           }
         />

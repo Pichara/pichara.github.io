@@ -1,0 +1,70 @@
+.games-tiles-board {
+  --tile-gap: clamp(0.35rem, 1.5vw, 0.65rem);
+  box-shadow: inset 0 0 32px #000a, 0 0 50px #2dfe7a0d;
+}
+
+.games-tiles-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: var(--tile-gap);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.games-tiles-slot {
+  border: 1px solid #60f59213;
+  border-radius: 0.65rem;
+  background: #030b07;
+  box-shadow: inset 0 1px 5px #0009;
+}
+
+.games-tile {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  width: calc((100% - 3 * var(--tile-gap)) / 4);
+  height: calc((100% - 3 * var(--tile-gap)) / 4);
+  transform: translate3d(calc((100% + var(--tile-gap)) * var(--tile-x)), calc((100% + var(--tile-gap)) * var(--tile-y)), 0);
+  transition: transform 105ms cubic-bezier(0.2, 0.6, 0.3, 1);
+  pointer-events: none;
+}
+
+.games-tile-face {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  position: relative;
+  border-radius: 0.65rem;
+  border: 1px solid #b5ffd74a;
+  background: linear-gradient(155deg, #a4ffc731, transparent 65%), var(--tile-fill);
+  box-shadow: inset 0 -3px #06190e5a, 0 3px 12px #0008;
+  color: var(--tile-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.15rem, 4vw, 2.45rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+
+.games-tile-face[data-spawned] { animation: games-tile-spawn 180ms 100ms both; }
+.games-tile[data-merging] { z-index: 3; }
+.games-tile[data-consumed] { z-index: 1; animation: games-tile-remove 1ms 112ms both; }
+.games-tile-original { position: absolute; animation: games-tile-remove 1ms 106ms both; }
+.games-tile-merged { animation: games-tile-spawn 170ms 106ms both; }
+.games-tiles-grid .games-pop { margin-top: -1rem; }
+
+@keyframes games-tile-spawn {
+  from { opacity: 0; transform: scale(0.65); }
+  45% { opacity: 1; transform: scale(1.1); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes games-tile-remove { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .games-tile { transition: none; }
+  .games-tile-face[data-spawned], .games-tile-merged { animation: none; }
+  .games-tile[data-consumed], .games-tile-original { animation: none; opacity: 0; }
+}

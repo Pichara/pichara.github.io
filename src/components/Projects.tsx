@@ -48,7 +48,7 @@ export default function Projects() {
               internal={project.internal}
               to={project.link}
               className="project-image-link"
-              ariaLabel={project.internal ? "Open Diagram Studio" : `View ${project.name} on GitHub`}
+              ariaLabel={project.internal ? `Open ${project.name}` : `View ${project.name} on GitHub`}
             >
               <img src={project.image} alt="" loading="lazy" decoding="async" />
               <span className="project-image-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -60,7 +60,7 @@ export default function Projects() {
                   internal={project.internal}
                   to={project.link}
                   className="project-outbound"
-                  ariaLabel={project.internal ? "Open Diagram Studio" : `Open ${project.name} repository`}
+                  ariaLabel={project.internal ? `Open ${project.name}` : `Open ${project.name} repository`}
                 >
                   <IconArrowUpRight className="project-outbound-icon" />
                 </ProjectLink>

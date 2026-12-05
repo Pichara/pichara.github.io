@@ -1,0 +1,98 @@
+.memory-card {
+  position: relative;
+  min-width: 0;
+  perspective: 700px;
+  transition: transform 150ms ease;
+}
+
+.memory-card:not([aria-disabled="true"]):enabled:hover { transform: translateY(-3px); }
+.memory-card:not([aria-disabled="true"]):enabled:active { transform: translateY(1px) scale(0.97); }
+
+.memory-card-turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.24, 0.72, 0.23, 1);
+}
+
+.memory-card[data-open="true"] .memory-card-turn { transform: rotateY(180deg); }
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  border: 1px solid #32624b;
+  backface-visibility: hidden;
+  font-family: "IBM Plex Mono", monospace;
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.24);
+}
+
+.memory-card-back {
+  background:
+    linear-gradient(140deg, rgb(25 103 67 / 0.48), rgb(4 24 16 / 0.8)),
+    repeating-linear-gradient(125deg, transparent 0 6px, #1a573b 6px 7px),
+    #0b2018;
+  color: #87c9a7;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.memory-card:not([aria-disabled="true"]):enabled:hover .memory-card-back {
+  border-color: #80faba;
+  color: #c3ffe0;
+}
+
+.memory-card-corner {
+  position: absolute;
+  top: 9%;
+  left: 9%;
+  font-size: clamp(0.49rem, 1.32vw, 0.66rem);
+  letter-spacing: 0.1em;
+}
+
+.memory-card-key {
+  display: grid;
+  width: 37%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 0.24rem;
+  background: #0a1b13;
+  transform: rotate(45deg);
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+  color: #e3ffe9;
+  background: radial-gradient(circle at 50% 45%, #28684a, #0c2c1c 72%);
+  border-color: #86f5b8;
+}
+
+.memory-card-symbol {
+  font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 6vw, 2.7rem);
+  line-height: 1;
+  text-shadow: 0 0 16px rgb(127 250 169 / 0.5);
+}
+
+.memory-card[data-matched="true"] .memory-card-front {
+  border-color: #7fac97;
+  color: #b1ffd1;
+  background: radial-gradient(circle at 50% 45%, #20513b, #0b2418 72%);
+  animation: memory-pair-pulse 510ms 130ms ease-out both;
+}
+
+.memory-card[data-miss="true"] .memory-card-front { border-style: dashed; }
+
+@keyframes memory-pair-pulse {
+  18% { box-shadow: inset 0 0 18px #59c68a, 0 0 22px #58e593; }
+  100% { box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card, .memory-card-turn, .memory-card-back { transition: none; }
+  .memory-card[data-matched="true"] .memory-card-front { animation: none; }
+  .memory-card:not([aria-disabled="true"]):enabled:is(:hover, :active) { transform: none; }
+}

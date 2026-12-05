@@ -1,0 +1,215 @@
+.games-root {
+  --games-bright: #88ffac;
+  --games-border: #254a34;
+  --games-panel: #091711;
+  --games-surface: #061009;
+  background-image: radial-gradient(ellipse at 78% 0%, #102a1b 0%, transparent 48%);
+}
+
+.games-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+}
+
+.games-rain .matrix-rain { z-index: 0; }
+.games-main:focus { outline: none; }
+
+.games-back,
+.games-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  gap: .55rem;
+  color: #adcfb7;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .8125rem;
+  transition: color .15s ease;
+}
+
+.games-back:hover,
+.games-wordmark:hover { color: var(--games-bright); }
+.games-back span { color: var(--games-bright); font-size: 1rem; }
+
+.games-hero {
+  background: linear-gradient(115deg, #112b1d, #0a1b11 56%, #07140c);
+  box-shadow: 0 24px 65px -44px #00dd72a8;
+}
+
+.games-catalog-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--games-border);
+  border-radius: 1rem;
+  background: linear-gradient(140deg, #102218, #08140d 70%);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.games-catalog-card:focus-within {
+  border-color: #59946d;
+  box-shadow: 0 14px 38px -26px #39ef8a9e;
+}
+
+@media (hover: hover) {
+  .games-catalog-card:hover {
+    transform: translateY(-2px);
+    border-color: #59946d;
+    box-shadow: 0 14px 38px -26px #39ef8a9e;
+  }
+}
+
+.games-icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: .65rem;
+  border-radius: .65rem;
+  border: 1px solid #385b45;
+  background: #122e1e;
+  color: #a0ffc0;
+}
+
+.games-button,
+.games-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  white-space: nowrap;
+  font: 600 .875rem/1.2 "IBM Plex Sans", sans-serif;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .12s ease;
+  touch-action: manipulation;
+}
+
+.games-button { background: var(--games-bright); color: #04180c; }
+.games-button:hover { background: #bbffd0; }
+.games-button-large { padding: .75rem 1.25rem; min-height: 48px; }
+.games-control { border-color: #385b45; background: #102219; color: #d4f5df; }
+.games-control:hover { background: #193726; border-color: #76b78b; }
+.games-button:active, .games-control:active { transform: translateY(1px) scale(.97); }
+.games-control:disabled { cursor: default; opacity: .55; transform: none; }
+
+.games-scoreboard {
+  display: flex;
+  gap: .875rem;
+  padding: .375rem .8rem;
+  border: 1px solid var(--games-border);
+  border-radius: .625rem;
+  background: #0a1b11;
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.games-scoreboard > div + div { border-left: 1px solid var(--games-border); padding-left: .875rem; }
+.games-scoreboard dt { color: #aec9b6; font-size: .6875rem; }
+.games-scoreboard dd { color: var(--games-bright); font-size: 1.125rem; line-height: 1.25; white-space: nowrap; }
+.games-scoreboard dd span { color: #a5c6b0; font-size: .6875rem; }
+
+.games-stage {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  place-items: center;
+  min-width: 0;
+  min-height: 16rem;
+  padding: clamp(.5rem, 2vw, 1.75rem);
+  border: 1px solid var(--games-border);
+  border-radius: 1rem;
+  background-color: var(--games-surface);
+  background-image: radial-gradient(circle at center, #102a1acc, transparent 72%), radial-gradient(#3a65494d 1px, transparent 1px);
+  background-size: auto, 16px 16px;
+}
+
+.games-stage[data-status="lost"] .games-play-area { animation: games-shake .36s ease both; }
+
+.games-sidebar {
+  overflow: hidden;
+  border: 1px solid var(--games-border);
+  border-radius: 1rem;
+  background: #0b1b12;
+}
+
+.games-sidebar-stats { border-bottom: 1px solid var(--games-border); padding: 1rem; }
+.games-sidebar kbd { font-family: "IBM Plex Mono", monospace; color: #ccffda; }
+
+.games-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: inherit;
+  background: #021108cd;
+}
+
+.games-overlay-ready { background: #0310088f; }
+
+.games-overlay-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .9rem;
+  max-width: min(100%, 26rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #588969;
+  border-radius: 1rem;
+  background: linear-gradient(140deg, #163524, #08140d 80%);
+  box-shadow: 0 20px 48px #0007;
+  text-align: center;
+}
+
+.games-overlay-card[data-outcome="ready"] { border-color: #76bb8a; padding: .75rem; }
+.games-overlay-card[data-outcome="won"] { border-color: var(--games-bright); box-shadow: 0 0 55px #35ff7438; }
+
+.games-burst {
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.games-spark, .games-pop, .games-burst-life { position: absolute; }
+.games-spark {
+  width: .3rem;
+  height: .3rem;
+  border-radius: .075rem;
+  background: #8dffc5;
+  box-shadow: 0 0 .5rem #6dff9e;
+  animation: games-spark .48s cubic-bezier(.14,.57,.21,1) both;
+}
+
+.games-spark:nth-child(3n) { background: #ecffee; }
+.games-celebrate .games-spark { animation: games-celebrate .85s cubic-bezier(.14,.57,.21,1) both; }
+.games-pop {
+  z-index: 1;
+  translate: -50% -100%;
+  color: #e3ffe8;
+  font: 600 .875rem/1 "IBM Plex Mono", monospace;
+  text-shadow: 0 1px 4px #000, 0 0 7px #071a0e;
+}
+
+.games-burst-life { animation: games-life .9s linear; }
+@keyframes games-life { from { opacity: 1; } to { opacity: 0; } }
+@keyframes games-spark { to { transform: translate(var(--spark-x), var(--spark-y)) rotate(180deg) scale(.15); opacity: 0; } }
+@keyframes games-celebrate { to { transform: translate(calc(3 * var(--spark-x)), calc(3 * var(--spark-y))) rotate(220deg) scale(.3); opacity: 0; } }
+@keyframes games-shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .games-rain, .games-spark, .games-celebrate { display: none; }
+  .games-stage[data-status="lost"] .games-play-area { animation: none; }
+  .games-catalog-card:hover, .games-button:active, .games-control:active { transform: none; }
+}

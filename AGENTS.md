@@ -50,7 +50,7 @@ pichara.github.io/
 │   ├── effects/                   # Matrix rain animation engine
 │   ├── assets/                    # Portfolio images and SVGs
 │   ├── MiniTools/                 # Client-side tools (JWT Inspector at /tools/jwt)
-│   ├── Arcade/                    # Inline games and local best scores on the portfolio
+│   ├── Games/                     # Lazy-loaded hub and five games at /Games
 │   └── PicharaStudio/            # ← Diagram Studio feature module
 │       ├── types/                 # Domain model type definitions
 │       ├── constants/             # Default values and configuration
@@ -84,11 +84,12 @@ configured in the `tools` array in `src/data.ts`. Token decoding and optional
 HS256 verification run in the browser. Keep the pasted token and signing
 secret in memory for the active inspector session.
 
-Arcade games live in the self-contained `src/Arcade/` feature module. The
-portfolio embeds the Arcade section between Tools and Contact. `components/`
-renders the games, `services/` contains game rules and score storage, and
-`hooks/` connects shared score persistence to React. Each game keeps its own
-best score in browser LocalStorage.
+The Games project opens the lazy-loaded hub at `/Games`. Dedicated pages
+in `src/Games/games/` provide Snake, 2048, Tetris, Memory, and Typing Test.
+The module shares its page layout, effects, input hooks, and score storage.
+Pure rules live in `services/`. Each game's best score is stored separately
+in browser LocalStorage and displayed on the hub. Motion handles shared UI
+transitions and leaves the game rules and simulation independent of React.
 
 ### Responsibilities by Directory
 
@@ -282,10 +283,9 @@ best score in browser LocalStorage.
 - **Base path:** Vite is configured with `base: "/"`. The site is served at `https://pichara.github.io/`.
 - **Static hosting:** GitHub Pages serves static files only. No server-side routing, no redirects, no rewrites.
 - **SPA routing:** The app uses `BrowserRouter` to preserve portfolio hash
-  anchors. Direct navigation to `/diagram` and `/tools/jwt` uses the
-  `public/404.html` redirect. It encodes the route as `/?/diagram` or
-  `/?/tools/jwt`, and the decode script in `index.html` restores the route
-  before the app boots.
+  anchors. Direct navigation to feature routes uses the `public/404.html`
+  redirect. It encodes the requested path, such as `/?/Games/snake`, and the
+  decode script in `index.html` restores the route before the app boots.
 - **Asset paths:** Always use relative paths or Vite's asset resolution. Never hardcode absolute paths that assume a specific base URL.
 - **Build output:** Vite outputs to `dist/`. The GitHub Actions workflow uploads `dist/` as the Pages artifact.
 - **Workflow:** `.github/workflows/pages.yml` runs `npm run check` (typecheck + tests) and `npm run build`. **Never modify this workflow without explicit justification.**

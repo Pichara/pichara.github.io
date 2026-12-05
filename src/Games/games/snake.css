@@ -1,0 +1,77 @@
+.snake-grid {
+  background-image:
+    linear-gradient(to right, rgb(124 251 176 / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(124 251 176 / 0.11) 1px, transparent 1px),
+    radial-gradient(ellipse at center, #102a1c, #040b08 78%);
+  background-size: var(--snake-cell) var(--snake-cell), var(--snake-cell) var(--snake-cell), 100% 100%;
+  box-shadow: inset 0 0 40px rgb(0 0 0 / 0.45), 0 0 32px rgb(56 225 131 / 0.1);
+}
+
+.snake-cell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--snake-cell);
+  height: var(--snake-cell);
+  transition: transform calc(var(--snake-step) * 0.91) linear;
+}
+
+.snake-head,
+.snake-segment,
+.snake-food span {
+  display: block;
+  position: absolute;
+}
+
+.snake-segment {
+  inset: 8%;
+  border-radius: 24%;
+  background: linear-gradient(148deg, #65e7a1, #169453 68%);
+  box-shadow: inset 0 0 0 1px rgb(198 255 225 / 0.36), 0 0 8px rgb(63 241 143 / 0.26);
+}
+
+.snake-head {
+  z-index: 1;
+  inset: 3%;
+  border-radius: 24% 45% 45% 24%;
+  background: linear-gradient(90deg, #5df2a1, #d0ffe0);
+  box-shadow: 0 0 13px rgb(120 255 178 / 0.65);
+}
+
+.snake-head::before,
+.snake-head::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 24%;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: #04311f;
+}
+
+.snake-head::before { top: 22%; }
+.snake-head::after { bottom: 22%; }
+.snake-head[data-direction="up"] { transform: rotate(-90deg); }
+.snake-head[data-direction="down"] { transform: rotate(90deg); }
+.snake-head[data-direction="left"] { transform: rotate(180deg); }
+
+.snake-food span {
+  inset: 19%;
+  border-radius: 24%;
+  border: 1px solid #bdffc5;
+  background: radial-gradient(circle, #efffd8 0%, #b1ff7b 48%, #55c867 100%);
+  box-shadow: 0 0 13px rgb(166 255 113 / 0.76);
+  transform: rotate(45deg);
+  animation: snake-node-glow 1.35s ease-in-out infinite alternate;
+}
+
+@keyframes snake-node-glow {
+  from { transform: rotate(45deg) scale(0.74); opacity: 0.72; }
+  to { transform: rotate(45deg) scale(1.04); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snake-cell { transition: none; }
+  .snake-food span { animation: none; }
+}

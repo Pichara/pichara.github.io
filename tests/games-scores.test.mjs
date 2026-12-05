@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { readBestScore, saveBestScore } from "../src/Arcade/services/scores.ts";
+import { readBestScore, saveBestScore } from "../src/Games/services/scores.ts";
 
 function createStorage() {
   const entries = new Map();
@@ -24,9 +24,20 @@ test("keeps separate best scores and preserves a higher saved result", () => {
 
 test("recovers from an invalid stored score", () => {
   const storage = createStorage();
-  storage.setItem("pichara:arcade:best:memory", "-100");
+  storage.setItem("pichara:games:best:memory", "-100");
 
   assert.equal(readBestScore(storage, "memory"), 0);
   assert.equal(saveBestScore(storage, "memory", 8), 8);
   assert.equal(readBestScore(storage, "memory"), 8);
+});
+
+test("rejects invalid results and keeps results independent for every game", () => {
+  const storage = createStorage();
+  for (const [id, score] of [["snake", 30], ["2048", 260], ["tetris", 1040], ["memory", 720], ["typing-test", 68]]) {
+    assert.equal(saveBestScore(storage, id, score), score);
+    assert.equal(saveBestScore(storage, id, Infinity), score);
+    assert.equal(saveBestScore(storage, id, score + 0.5), score);
+  }
+  assert.equal(readBestScore(storage, "snake"), 30);
+  assert.equal(readBestScore(storage, "typing-test"), 68);
 });

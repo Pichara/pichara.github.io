@@ -1,0 +1,71 @@
+.games-typing-terminal {
+  box-shadow: inset 0 1px #97ffc822, 0 12px 36px #0006;
+}
+
+.games-typing-light {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #71f9a8;
+  box-shadow: 0 0 12px #52ff8f86;
+}
+
+.games-typing-terminal [data-urgent="true"] { color: #ecdc85; }
+.games-typing-meter { transition: transform 160ms linear; }
+
+.games-typing-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.35rem 0.7em;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+  line-height: 1.7;
+  color: #8ba598;
+  animation: games-typing-words-in 195ms both;
+}
+
+.games-typing-word {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: 0.25rem;
+}
+
+.games-typing-word[data-active-word] { background: #86ffa31e; color: #e5f9eb; box-shadow: 0 0 0 0.18em #86ffa31e; }
+.games-typing-word [data-letter="correct"] { color: #77f5a6; }
+.games-typing-word [data-letter="incorrect"] { color: #f7b4a5; text-decoration: underline wavy #e88472; text-underline-offset: 0.24em; }
+.games-typing-word [data-next], .games-typing-caret { position: relative; }
+
+.games-typing-word [data-next]::before, .games-typing-caret::before {
+  content: "";
+  position: absolute;
+  inset: 0.3em auto 0.32em -1px;
+  width: 2px;
+  border-radius: 1px;
+  background: #c1ffd6;
+  box-shadow: 0 0 8px #76ffa2aa;
+  animation: games-typing-caret 900ms steps(1, end) infinite;
+}
+
+.games-typing-key {
+  border: 1px solid #9affbc46;
+  border-radius: 0.25rem;
+  background: #153328;
+  padding: 0.1em 0.34em;
+  color: #caffde;
+  font-size: 0.85em;
+}
+
+@keyframes games-typing-words-in {
+  from { opacity: 0.55; transform: translateY(0.38rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes games-typing-caret { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .games-typing-meter { transition: none; }
+  .games-typing-words, .games-typing-word [data-next]::before, .games-typing-caret::before { animation: none; }
+}

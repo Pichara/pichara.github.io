@@ -11,11 +11,14 @@ flowchart LR
         Portfolio["Portfolio Site<br/>(/)"]
         Editor["Diagram Studio<br/>(/diagram)"]
         Inspector["JWT Inspector<br/>(/tools/jwt)"]
+        Games["Games<br/>(/Games)"]
     end
 
     User["User"] -->|browses portfolio| Portfolio
     User -->|opens editor| Editor
     Portfolio -->|Tools card| Inspector
+    Portfolio -->|Projects card| Games
+    Games -->|saves best scores| Storage
     Editor -->|lazy loaded| ReactFlow["React Flow Canvas"]
     Editor -->|persists locally| Storage["Browser LocalStorage"]
     Editor -->|exports files| Files["JSON / SVG / PNG"]
@@ -48,15 +51,14 @@ The site router lazy-loads the JWT Inspector from `src/MiniTools/` at
 Web Crypto for optional HS256 signature verification. Token and secret are
 held in component state for the active inspector session.
 
-### Arcade
+### Games
 
-The portfolio renders `src/Arcade/` inline at the `#arcade` anchor between
-Tools and Contact. Snake, 2048, Tetris, Memory, and Typing Test keep their
-current runs in component state and store separate best scores in
-LocalStorage. The game rules run independently of React and are exercised
-by the Node test suite.
+The Games card in Projects opens the hub at `/Games`. The hub and its five
+game pages load on demand from `src/Games/`. Each game keeps its current run
+in React and stores a separate best score in LocalStorage. The hub reads the
+same scores. The Node test suite exercises the game rules independently of React.
 
-The site router connects the portfolio, Diagram Studio, and MiniTools. Each feature module owns its components and domain logic.
+Each feature module owns its components and domain logic.
 
 ## Module Architecture
 
@@ -74,6 +76,11 @@ flowchart TD
 
     subgraph MiniTools["MiniTools Module"]
         Inspector["JWT Inspector"]
+    end
+
+    subgraph Games["Games Module"]
+        Hub["Games Hub"]
+        GamePages["Five Game Pages"]
     end
 
     subgraph Studio["PicharaStudio Module"]
@@ -118,6 +125,8 @@ flowchart TD
     Router -->|"/"| App
     Router -->|"/diagram"| StudioRoot
     Router -->|"/tools/jwt"| Inspector
+    Router -->|"/Games"| Hub
+    Hub --> GamePages
     App --> Components
 
     StudioRoot --> UI
@@ -219,6 +228,8 @@ The application uses `react-router-dom` with `BrowserRouter` plus the
 | `/` | `App` (portfolio) | Existing portfolio site |
 | `/diagram` | `DiagramStudio` (lazy loaded) | Diagram editor application |
 | `/tools/jwt` | `JwtInspector` (lazy loaded) | JWT claim and signature inspector |
+| `/Games` | `GamesHub` (lazy loaded) | Game selection and best scores |
+| `/Games/snake`, `/Games/2048`, `/Games/tetris`, `/Games/memory`, `/Games/typing-test` | Game pages (lazy loaded) | One dedicated play surface per game |
 
 `BrowserRouter` is chosen over `HashRouter` because the portfolio navigates
 between sections with hash anchors (`#home`, `#projects`, `#contact`).
@@ -226,9 +237,9 @@ between sections with hash anchors (`#home`, `#projects`, `#contact`).
 navigation. With `BrowserRouter`, plain `<a href="#...">` anchors keep
 working untouched.
 
-Direct navigation and refresh on `/diagram` and `/tools/jwt` use the same
-redirect. The script in `public/404.html` encodes the route as `/?/diagram`
-or `/?/tools/jwt`, and the script in `index.html` restores it with
+Direct navigation and refresh on feature routes use the same redirect.
+The script in `public/404.html` encodes the requested route, and the script in
+`index.html` restores it with
 `history.replaceState` before the app boots.
 [spa-github-pages](https://github.com/rafrex/spa-github-pages)
 
