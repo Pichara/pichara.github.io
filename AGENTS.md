@@ -44,11 +44,12 @@ pichara.github.io/
 ├── src/
 │   ├── App.tsx                    # Portfolio root component
 │   ├── main.tsx                   # React entry point
-│   ├── data.ts                    # Portfolio data (profile, projects, timeline)
+│   ├── data.ts                    # Portfolio data (profile, projects, timeline, tools)
 │   ├── index.css                  # Global design system
 │   ├── components/                # Portfolio site sections
 │   ├── effects/                   # Matrix rain animation engine
 │   ├── assets/                    # Portfolio images and SVGs
+│   ├── MiniTools/                 # Client-side tools (JWT Inspector at /tools/jwt)
 │   └── PicharaStudio/            # ← Diagram Studio feature module
 │       ├── types/                 # Domain model type definitions
 │       ├── constants/             # Default values and configuration
@@ -75,6 +76,12 @@ The diagram editor is a **self-contained feature module** under `src/PicharaStud
 - Does **not** import from portfolio components (`src/components/`).
 - Does **not** modify portfolio data (`src/data.ts`).
 - Is integrated via routing — the portfolio renders at `/` and the editor at `/diagram`.
+
+Mini tools live in the self-contained `src/MiniTools/` feature module. The
+JWT Inspector is lazy-loaded at `/tools/jwt` and its portfolio card is
+configured in the `tools` array in `src/data.ts`. Token decoding and optional
+HS256 verification run in the browser. Keep the pasted token and signing
+secret in memory for the active inspector session.
 
 ### Responsibilities by Directory
 
@@ -267,11 +274,11 @@ The diagram editor is a **self-contained feature module** under `src/PicharaStud
 
 - **Base path:** Vite is configured with `base: "/"`. The site is served at `https://pichara.github.io/`.
 - **Static hosting:** GitHub Pages serves static files only. No server-side routing, no redirects, no rewrites.
-- **SPA routing:** The app uses `BrowserRouter` (see `docs/architecture/overview.md`
-  for why `HashRouter` was rejected — the portfolio uses hash anchors). Direct
-  navigation to `/diagram` works through the `public/404.html` redirect
-  strategy: `404.html` encodes the path as `/?/diagram` and the decode script
-  in `index.html` restores it before the app boots.
+- **SPA routing:** The app uses `BrowserRouter` to preserve portfolio hash
+  anchors. Direct navigation to `/diagram` and `/tools/jwt` uses the
+  `public/404.html` redirect. It encodes the route as `/?/diagram` or
+  `/?/tools/jwt`, and the decode script in `index.html` restores the route
+  before the app boots.
 - **Asset paths:** Always use relative paths or Vite's asset resolution. Never hardcode absolute paths that assume a specific base URL.
 - **Build output:** Vite outputs to `dist/`. The GitHub Actions workflow uploads `dist/` as the Pages artifact.
 - **Workflow:** `.github/workflows/pages.yml` runs `npm run check` (typecheck + tests) and `npm run build`. **Never modify this workflow without explicit justification.**

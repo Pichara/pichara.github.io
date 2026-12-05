@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { profile } from "./data";
 import MatrixRain from "./components/MatrixRain";
 import SiteHeader from "./components/SiteHeader";
@@ -10,9 +11,14 @@ import Tools from "./components/Tools";
 import Contact from "./components/Contact";
 
 export default function App() {
+  const { hash } = useLocation();
   const [rainEnabled, setRainEnabled] = useState(() =>
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window) ||

@@ -62,9 +62,9 @@ export default function Tools() {
                 internal={tool.internal}
                 to={tool.link}
                 className="button button-small button-primary tool-cta"
-                ariaLabel={tool.internal ? "Open Diagram Studio" : `Open ${tool.name}`}
+                ariaLabel={`Open ${tool.name}`}
               >
-                Open Studio <IconArrowUpRight className="button-icon" />
+                {tool.actionLabel ?? `Open ${tool.name}`} <IconArrowUpRight className="button-icon" />
               </ToolLink>
             </div>
           </article>

@@ -129,6 +129,8 @@ export type Tool = {
   internal?: boolean;
   /** Shown as a badge when present. */
   status?: "Live";
+  /** Overrides the default card action, Open {name}. */
+  actionLabel?: string;
 };
 
 /**
@@ -142,6 +144,16 @@ export const tools: Tool[] = [
       "Browser-based diagram editor in the Lucidchart / draw.io style. Flowcharts, architecture and UML diagrams that run 100% in the browser — no backend, no account.",
     stack: ["React", "TypeScript", "React Flow"],
     link: "/diagram",
+    internal: true,
+    actionLabel: "Open Studio",
+    status: "Live"
+  },
+  {
+    name: "JWT Inspector",
+    description:
+      "Decode JWT headers and claims, check expiry, and verify HS256 signatures in your browser.",
+    stack: ["JWT", "Web Crypto"],
+    link: "/tools/jwt",
     internal: true,
     status: "Live"
   }

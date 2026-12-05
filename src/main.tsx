@@ -10,6 +10,7 @@ import "./index.css";
 const DiagramStudio = lazy(
   () => import("./PicharaStudio/components/DiagramStudio")
 );
+const JwtInspector = lazy(() => import("./MiniTools"));
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -30,6 +31,23 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                 <DiagramStudio />
               </Suspense>
             </ErrorBoundary>
+          }
+        />
+        <Route
+          path="/tools/jwt"
+          element={
+            <Suspense
+              fallback={
+                <div
+                  className="grid min-h-screen place-items-center font-mono text-[var(--accent)]"
+                  role="status"
+                >
+                  Loading JWT Inspector…
+                </div>
+              }
+            >
+              <JwtInspector />
+            </Suspense>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />

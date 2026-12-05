@@ -10,10 +10,12 @@ flowchart LR
         direction TB
         Portfolio["Portfolio Site<br/>(/)"]
         Editor["Diagram Studio<br/>(/diagram)"]
+        Inspector["JWT Inspector<br/>(/tools/jwt)"]
     end
 
     User["User"] -->|browses portfolio| Portfolio
     User -->|opens editor| Editor
+    Portfolio -->|Tools card| Inspector
     Editor -->|lazy loaded| ReactFlow["React Flow Canvas"]
     Editor -->|persists locally| Storage["Browser LocalStorage"]
     Editor -->|exports files| Files["JSON / SVG / PNG"]
@@ -24,8 +26,8 @@ flowchart LR
 ### Portfolio (existing)
 
 - **Path:** `/`
-- **Components:** `src/components/` — Hero, About, Experience, Projects, Contact
-- **Data:** `src/data.ts` — static profile, timeline, and project data
+- **Components:** `src/components/` — Hero, About, Experience, Projects, Tools, Contact
+- **Data:** `src/data.ts` — static profile, timeline, project, and tool data
 - **Styling:** `src/index.css` — dark-green Matrix-inspired theme
 - **Animation:** `src/effects/` — Matrix digital rain engine
 
@@ -37,7 +39,15 @@ flowchart LR
 - **State:** Zustand stores for diagram data, editor UI, and history
 - **Persistence:** LocalStorage + file export/import — no backend
 
-The two boundaries communicate only through the router. The portfolio does not import diagram editor code, and the diagram editor does not import portfolio components.
+### MiniTools
+
+The site router lazy-loads the JWT Inspector from `src/MiniTools/` at
+`/tools/jwt`. The portfolio's Tools section renders its card from the
+`tools` array in `src/data.ts`. The browser decodes the token and uses
+Web Crypto for optional HS256 signature verification. Token and secret are
+held in component state for the active inspector session.
+
+The site router connects the portfolio, Diagram Studio, and MiniTools. Each feature module owns its components and domain logic.
 
 ## Module Architecture
 
@@ -51,6 +61,10 @@ flowchart TD
     subgraph Portfolio["Portfolio Module"]
         App["App.tsx"]
         Components["src/components/*"]
+    end
+
+    subgraph MiniTools["MiniTools Module"]
+        Inspector["JWT Inspector"]
     end
 
     subgraph Studio["PicharaStudio Module"]
@@ -94,6 +108,7 @@ flowchart TD
     Main --> Router
     Router -->|"/"| App
     Router -->|"/diagram"| StudioRoot
+    Router -->|"/tools/jwt"| Inspector
     App --> Components
 
     StudioRoot --> UI
@@ -194,6 +209,7 @@ The application uses `react-router-dom` with `BrowserRouter` plus the
 |---|---|---|
 | `/` | `App` (portfolio) | Existing portfolio site |
 | `/diagram` | `DiagramStudio` (lazy loaded) | Diagram editor application |
+| `/tools/jwt` | `JwtInspector` (lazy loaded) | JWT claim and signature inspector |
 
 `BrowserRouter` is chosen over `HashRouter` because the portfolio navigates
 between sections with hash anchors (`#home`, `#projects`, `#contact`).
@@ -201,12 +217,11 @@ between sections with hash anchors (`#home`, `#projects`, `#contact`).
 navigation. With `BrowserRouter`, plain `<a href="#...">` anchors keep
 working untouched.
 
-Direct navigation and refresh on `/diagram` work through the
-[spa-github-pages](https://github.com/rafrex/spa-github-pages) redirect:
-`public/404.html` encodes the requested path into the query string
-(`/?/diagram`) and the decode script in `index.html` restores it with
-`history.replaceState` before the app boots, so the router sees the real
-path. No server configuration is needed.
+Direct navigation and refresh on `/diagram` and `/tools/jwt` use the same
+redirect. The script in `public/404.html` encodes the route as `/?/diagram`
+or `/?/tools/jwt`, and the script in `index.html` restores it with
+`history.replaceState` before the app boots.
+[spa-github-pages](https://github.com/rafrex/spa-github-pages)
 
 ## Technology Rationale
 
