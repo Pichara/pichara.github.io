@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { useIsPresent } from "motion/react";
 import { div as MotionDiv } from "motion/react-m";
 
 import GameBurst from "./GameBurst";
+import { celebrateBest, celebrateWin, shouldCelebrate } from "../utils/confetti";
 
 type GameOverlayProps = {
   status: "ready" | "won" | "lost" | "complete";
@@ -12,19 +13,36 @@ type GameOverlayProps = {
   result?: ReactNode;
   score: number;
   best: number;
+  isNewBest: boolean;
   unit: string;
 };
 
 const HEADINGS = { won: "You win!", lost: "Game over", complete: "Time’s up", ready: "" };
 
-export default function GameOverlay({ status, title, onRestart, result, score, best, unit }: GameOverlayProps) {
+export default function GameOverlay({ status, title, onRestart, result, score, best, isNewBest, unit }: GameOverlayProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const celebratedRef = useRef<string | null>(null);
   const ready = status === "ready";
   const present = useIsPresent();
 
   useLayoutEffect(() => {
     if (!ready) buttonRef.current?.focus({ preventScroll: true });
   }, [ready]);
+
+  // Fire the confetti burst exactly once per outcome. The overlay is keyed
+  // by status, so it remounts for each new outcome; the ref also guards
+  // against a re-fire when isNewBest flips after the overlay first shows
+  // (the best score is recorded by a parent effect that runs after this
+  // one on the outcome frame).
+  useEffect(() => {
+    if (ready || !shouldCelebrate(status, isNewBest)) return;
+    const kind = status === "won" ? "win" : "best";
+    const key = `${status}:${kind}`;
+    if (celebratedRef.current === key) return;
+    celebratedRef.current = key;
+    if (kind === "win") celebrateWin();
+    else celebrateBest();
+  }, [status, isNewBest, ready]);
 
   return (
     <MotionDiv

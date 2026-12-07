@@ -8,6 +8,14 @@ export function readBestScore(storage: Storage, gameId: GameId): number {
   return Number.isSafeInteger(value) && value >= 0 ? value : 0;
 }
 
+/**
+ * True only when the run's score strictly exceeds the previously stored
+ * best. A tie is not a new best, and neither are invalid scores.
+ */
+export function isNewBestScore(previousBest: number, score: number): boolean {
+  return Number.isSafeInteger(score) && score > 0 && score > previousBest;
+}
+
 export function saveBestScore(storage: Storage, gameId: GameId, score: number): number {
   const saved = readBestScore(storage, gameId);
   if (Number.isSafeInteger(score) && score > saved) {

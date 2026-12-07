@@ -22,7 +22,7 @@ type GamePageProps = {
 
 export default function GamePage({ gameId, score, recordScore = score, status, onRestart, instructions, stats, result, children }: GamePageProps) {
   const game = GAMES[gameId];
-  const { best, storageAvailable } = useBestScore(gameId, recordScore);
+  const { best, storageAvailable, isNewBest } = useBestScore(gameId, recordScore);
   const outcome = status === "won" || status === "lost" || status === "complete";
   const boardRef = useRef<HTMLDivElement>(null);
 
@@ -62,7 +62,7 @@ export default function GamePage({ gameId, score, recordScore = score, status, o
           <div ref={boardRef} className="games-play-area min-w-0 w-full">{children}</div>
           <AnimatePresence>
             {(status === "ready" || outcome) && (
-              <GameOverlay key={status} status={status} title={game.title} onRestart={restart} result={result} score={score} best={best} unit={game.unit} />
+              <GameOverlay key={status} status={status} title={game.title} onRestart={restart} result={result} score={score} best={best} isNewBest={isNewBest} unit={game.unit} />
             )}
           </AnimatePresence>
         </div>
