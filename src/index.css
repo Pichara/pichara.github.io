@@ -141,6 +141,7 @@ img { display: block; max-width: 100%; }
 .experience-org span { color: #57866a; padding: 0 5px; }
 .experience-desc { max-width: 670px; color: #a7bdae; font-size: 14px; line-height: 1.85; margin: 0; }
 .section-outbound { display: inline-flex; align-items: center; gap: 15px; margin-top: 8px; padding-bottom: 7px; border-bottom: 1px solid rgba(135, 255, 169, .4); font: 650 13px "Space Grotesk", sans-serif; color: #a4ffc2; }
+.experience-links { display: flex; flex-wrap: wrap; gap: 4px 36px; }
 .section-outbound:hover { color: #fff; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px; }

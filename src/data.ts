@@ -3,6 +3,7 @@ import vidaViva from "./assets/project-vida-viva.svg";
 import autoHighlights from "./assets/project-autohighlights.svg";
 import conhacks from "./assets/project-conhacks.svg";
 import games from "./assets/project-games.svg";
+import cybertoolkit from "./assets/project-cybertoolkit.svg";
 
 export const profile = {
   name: "Rodrigo Pichara Gomes",
@@ -173,6 +174,15 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "LocalStorage"],
     link: "/Games",
     image: games,
+    internal: true
+  },
+  {
+    name: "CyberToolKit",
+    description:
+      "Defensive and offensive pentesting desktop app. An Electron shell with an ASP.NET Core gateway and Python services, integrating 10 security tools — Nmap, Wireshark, Burp Suite and more — behind one Matrix-themed workspace.",
+    stack: ["Electron", "TypeScript", "C#", "Python"],
+    link: "/cybertoolkit",
+    image: cybertoolkit,
     internal: true
   },
   {

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { timeline } from "../data";
 import SectionHeading from "./SectionHeading";
 
@@ -25,9 +26,14 @@ export default function Experience() {
           </article>
         ))}
       </div>
-      <a className="section-outbound" href="https://www.linkedin.com/in/rodrigo-pichara-a6202a27b/" target="_blank" rel="noopener noreferrer">
-        See more on LinkedIn <span aria-hidden="true">↗</span>
-      </a>
+      <div className="experience-links">
+        <Link className="section-outbound" to="/timeline">
+          View the full timeline <span aria-hidden="true">→</span>
+        </Link>
+        <a className="section-outbound" href="https://www.linkedin.com/in/rodrigo-pichara-a6202a27b/" target="_blank" rel="noopener noreferrer">
+          See more on LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   );
 }

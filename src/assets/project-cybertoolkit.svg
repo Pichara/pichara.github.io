@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+  <defs>
+    <linearGradient id="ctk-base" x1="0" y1="0" x2="960" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d2a1a"/><stop offset=".55" stop-color="#081b11"/><stop offset="1" stop-color="#030c07"/>
+    </linearGradient>
+    <radialGradient id="ctk-glow" cx="0" cy="0" r="1" gradientTransform="translate(480 210) scale(420 260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46f485" stop-opacity=".30"/><stop offset="1" stop-color="#46f485" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ctk-term" x1="0" y1="0" x2="560" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0e2c1c"/><stop offset="1" stop-color="#07160d"/>
+    </linearGradient>
+    <pattern id="ctk-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" stroke="#6ef696" stroke-opacity=".16"/><circle cx="1" cy="1" r="1.4" fill="#8affac" fill-opacity=".2"/>
+    </pattern>
+    <pattern id="ctk-scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#040b07" stroke-opacity=".3"/></pattern>
+  </defs>
+  <path fill="url(#ctk-base)" d="M0 0h960v420H0z"/><path fill="url(#ctk-glow)" d="M0 0h960v420H0z"/><path fill="url(#ctk-grid)" d="M0 0h960v420H0z"/>
+  <g opacity=".5" stroke="#76f99f">
+    <path d="M0 96h110l28 28h96M0 330h84l28-28h110M726 84h96l28-28h110M700 322h90l30 30h140"/>
+    <path d="M234 124v-28l20-20h60M820 322v-30l24-24h116" stroke-dasharray="4 5"/>
+    <circle cx="314" cy="124" r="4" fill="#adffc3"/><circle cx="222" cy="302" r="4" fill="#adffc3"/><circle cx="726" cy="84" r="4" fill="#adffc3"/><circle cx="700" cy="322" r="4" fill="#adffc3"/>
+  </g>
+  <!-- terminal window -->
+  <g transform="translate(480 210)">
+    <rect x="-280" y="-130" width="560" height="260" rx="14" fill="url(#ctk-term)" stroke="#2b6c42" stroke-width="2"/>
+    <rect x="-280" y="-130" width="560" height="42" rx="14" fill="#0a1f13"/>
+    <path d="M-280-102h560" stroke="#2b6c42" stroke-width="2"/>
+    <circle cx="-252" cy="-109" r="6" fill="#ff5f57"/><circle cx="-230" cy="-109" r="6" fill="#febc2e"/><circle cx="-208" cy="-109" r="6" fill="#28c840"/>
+    <text x="-180" y="-105" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8affac">cybertoolkit — zsh</text>
+    <g font-family="IBM Plex Mono, monospace" font-size="17" fill="#a4ffbe">
+      <text x="-252" y="-58"><tspan fill="#7cfbb0">$</tspan> nmap -sV 192.168.1.0/24</text>
+      <text x="-252" y="-26" fill="#6ef696">22/tcp open  ssh  OpenSSH 9.6</text>
+      <text x="-252" y="6" fill="#6ef696">80/tcp open  http  nginx 1.26</text>
+      <text x="-252" y="38"><tspan fill="#7cfbb0">$</tspan> nuclei -u https://target</text>
+      <text x="-252" y="70" fill="#6ef696">[+] 2 findings — 1 critical</text>
+      <text x="-252" y="102"><tspan fill="#7cfbb0">$</tspan> <tspan fill="#eafff0">_</tspan></text>
+    </g>
+  </g>
+  <!-- shield -->
+  <g transform="translate(800 210)">
+    <path d="M0-72 62-44v44c0 42-27 66-62 78-35-12-62-36-62-78V-44z" fill="#07160d" stroke="#63e98d" stroke-width="3"/>
+    <path d="M0-58 48-36v36c0 33-21 52-48 61-27-9-48-28-48-61V-36z" stroke="#76f99f" stroke-opacity=".5" stroke-width="1.5"/>
+    <path d="M-22 2l16 16 30-34" stroke="#a4ffbe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#a4ffbe">
+    <path d="M120 300h10v10h-10zM140 316h12v12h-12zM96 322h6v6h-6z" opacity=".6"/>
+    <path d="M880 96h8v8h-8zM896 112h10v10h-10z" opacity=".65"/>
+  </g>
+  <path fill="url(#ctk-scan)" opacity=".4" d="M0 0h960v420H0z"/>
+</svg>

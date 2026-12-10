@@ -91,6 +91,18 @@ Pure rules live in `services/`. Each game's best score is stored separately
 in browser LocalStorage and displayed on the hub. Motion handles shared UI
 transitions and leaves the game rules and simulation independent of React.
 
+The career timeline is the lazy-loaded page at `/timeline` in the
+self-contained `src/Timeline/` module. It reads the `timeline` and
+`projects` arrays from `src/data.ts` — it never duplicates entry data — and
+normalizes them into one unified entry list (`src/Timeline/data.ts`):
+work/leadership entries are the `main` line, education/certification entries
+are `study/<slug>` side branches, and `projects` entries hang off the
+timeline event they belong to (`PROJECT_ANCHORS`; a project with no anchor
+is flagged as unplaced, never guessed). The git-graph layout (lanes, forks,
+merges) is derived from the entries' branch info in `src/Timeline/graph.ts`,
+so adding an entry with branch info needs no component change. Motion
+handles the scroll reveal with `reducedMotion="user"`.
+
 ### Responsibilities by Directory
 
 | Directory | Responsibility |
