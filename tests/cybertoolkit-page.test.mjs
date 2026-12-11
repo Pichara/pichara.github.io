@@ -61,8 +61,6 @@ import {
 } from "../src/CyberToolKit/data.ts";
 
 const pageTsx = readFileSync(join(root, "src", "CyberToolKit", "index.tsx"), "utf8");
-const pageDataTs = readFileSync(join(root, "src", "CyberToolKit", "data.ts"), "utf8");
-const pageSource = `${pageTsx}\n${pageDataTs}`;
 
 function requirementFor(tool) {
   const found = CYBERTOOLKIT_TOOL_REQUIREMENTS.filter((req) => req.tool === tool);
@@ -101,14 +99,23 @@ test("the Metasploit description is auxiliary-only and claims no exploit executi
   assert.doesNotMatch(metasploit.description, /exploit development/i);
 });
 
-test("the page has no image file reference and no packaged-download link", () => {
-  assert.doesNotMatch(pageSource, /\.png/i, "no .png reference may ship until the screenshots are uploaded");
-  assert.doesNotMatch(pageSource, /\.jpg/i);
-  assert.doesNotMatch(pageSource, /AppImage/i, "no packaged AppImage download exists yet");
-  assert.doesNotMatch(pageSource, /\.deb/i, "no packaged .deb download exists yet");
+test("the page has no packaged-download link", () => {
+  assert.doesNotMatch(pageTsx, /AppImage/i, "no packaged AppImage download exists yet");
+  assert.doesNotMatch(pageTsx, /\.deb/i, "no packaged .deb download exists yet");
+});
+
+test("the gallery renders each screenshot as an image with a placeholder fallback", () => {
   const screenshotsSection = pageTsx.slice(pageTsx.indexOf('id="ctk-screenshots-heading"'));
   assert.ok(screenshotsSection.length > 0, "screenshots section missing");
-  assert.doesNotMatch(screenshotsSection, /<img/, "the gallery is placeholders only, no <img> tags");
+  assert.match(screenshotsSection, /<img/, "the gallery must render an <img> per screenshot");
+  assert.match(
+    pageTsx,
+    /import\.meta\.env\.BASE_URL\}screenshots\/cybertoolkit\/\$\{capture\}\.png/,
+    "image paths must come from the capture name under screenshots/cybertoolkit, honouring the site base"
+  );
+  assert.match(pageTsx, /loading="lazy"/, "gallery images must load lazily");
+  assert.match(pageTsx, /onError=\{\(\) => setMissing\(true\)\}/, "a missing image must fall back to the placeholder");
+  assert.match(pageTsx, /Screenshot coming soon/, "the placeholder frame must stay for screenshots not uploaded yet");
 });
 
 test("the screenshot gallery names all 38 real captures, with no file extension", () => {

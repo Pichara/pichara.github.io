@@ -263,6 +263,14 @@
   font-size: .75rem;
 }
 
+.ctk-shot-img {
+  display: block;
+  width: 100%;
+  border: 1px solid #385b45;
+  border-radius: .625rem;
+  background: var(--ctk-panel);
+}
+
 .ctk-shot-label {
   font-family: "Space Grotesk", sans-serif;
   font-size: .9375rem;

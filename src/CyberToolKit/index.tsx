@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import MatrixRain from "../components/MatrixRain";
@@ -160,9 +160,20 @@ function requirementKindLabel(kind: "binary" | "running-app" | "library"): strin
 }
 
 function ScreenshotTile({ capture, label }: { capture: string; label: string }) {
+  const [missing, setMissing] = useState(false);
   return (
     <li className="ctk-shot">
-      <span className="ctk-shot-frame" aria-hidden="true">Screenshot coming soon</span>
+      {missing ? (
+        <span className="ctk-shot-frame" aria-hidden="true">Screenshot coming soon</span>
+      ) : (
+        <img
+          src={`${import.meta.env.BASE_URL}screenshots/cybertoolkit/${capture}.png`}
+          alt={label}
+          loading="lazy"
+          className="ctk-shot-img"
+          onError={() => setMissing(true)}
+        />
+      )}
       <span className="ctk-shot-label">{label}</span>
       <code className="ctk-shot-capture">{capture}</code>
     </li>
