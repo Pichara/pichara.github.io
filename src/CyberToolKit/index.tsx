@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import MatrixRain from "../components/MatrixRain";
 import cover from "../assets/project-cybertoolkit.svg";
-import { CYBERTOOLKIT_REPO_URL, CYBERTOOLKIT_RUNTIME_PREREQUISITES, CYBERTOOLKIT_SCREENSHOTS, CYBERTOOLKIT_TOOL_REQUIREMENTS, CYBERTOOLKIT_TOOLS } from "./data";
+import { CYBERTOOLKIT_RUNTIME_PREREQUISITES, CYBERTOOLKIT_SCREENSHOTS, CYBERTOOLKIT_TOOL_REQUIREMENTS, CYBERTOOLKIT_TOOLS } from "./data";
 import "./cybertoolkit.css";
 
 export default function CyberToolKitPage() {
@@ -36,11 +36,6 @@ export default function CyberToolKitPage() {
             <h1 className="mt-5 font-display text-[clamp(3rem,8vw,5.5rem)] font-bold leading-[.95] tracking-[-.05em] text-emerald-50">CyberToolKit</h1>
             <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-emerald-100/75 sm:text-lg">
               Defensive and offensive pentesting in one desktop workspace — 10 integrated security tools behind a single Matrix-themed interface.
-            </p>
-            <p className="mt-6">
-              <a href={CYBERTOOLKIT_REPO_URL} target="_blank" rel="noreferrer" className="ctk-button">
-                View on GitHub <span aria-hidden="true">↗</span>
-              </a>
             </p>
           </div>
           <img src={cover} alt="" fetchPriority="high" className="h-36 w-full object-cover object-[50%_50%] sm:h-48 md:h-full md:max-h-[19rem]" />
@@ -98,32 +93,8 @@ export default function CyberToolKitPage() {
         <section className="ctk-section" aria-labelledby="ctk-download-heading">
           <h2 id="ctk-download-heading">Download</h2>
           <p>
-            No packaged download exists yet — packaged downloads are coming soon.
-            Until then, build and run CyberToolKit from source, straight from the
-            repository.
-          </p>
-          <p>
-            <a href={CYBERTOOLKIT_REPO_URL} target="_blank" rel="noreferrer" className="ctk-button">
-              Get the source on GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-          <h3 className="ctk-subheading">Build from source</h3>
-          <p>From the repository root, with the prerequisites above installed:</p>
-          <pre className="ctk-code"><code>{`git clone ${CYBERTOOLKIT_REPO_URL}.git
-cd CyberToolKit
-python3.12 -m venv venv
-venv/bin/python -m pip install -r services/python/requirements.txt
-dotnet restore
-dotnet build --configuration Release --no-restore
-dotnet run --project src/CyberToolKit.API`}</code></pre>
-          <p>
-            With the API running, check its health at{" "}
-            <code className="ctk-inline-code">http://localhost:5150/health</code>.
-          </p>
-          <p className="ctk-note">
-            These steps run the API from source, as documented in the README. The
-            README does not document a desktop-app build, and no packaged installer
-            exists yet.
+            No packaged download exists yet, and the source repository is not
+            public yet — both are coming soon.
           </p>
         </section>
 

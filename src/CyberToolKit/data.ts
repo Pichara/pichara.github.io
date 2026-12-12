@@ -21,6 +21,11 @@ export const CYBERTOOLKIT_TOOLS: readonly CyberTool[] = [
   { name: "Frida", description: "Dynamic instrumentation toolkit for running apps." }
 ];
 
+/**
+ * The CyberToolKit repository is private for now, so the page does not link
+ * to it yet. Kept here so the GitHub buttons and clone instructions can be
+ * restored in one step once the repository goes public.
+ */
 export const CYBERTOOLKIT_REPO_URL = "https://github.com/Pichara/CyberToolKit";
 
 /**
