@@ -114,6 +114,11 @@ test("studio returns the navigate action to /diagram", () => {
   assert.deepEqual(result.action, { type: "navigate", to: "/diagram" });
 });
 
+test("cybertoolkit navigates to the internal page, not the private repo", () => {
+  const result = parseCommand("cybertoolkit", ctx());
+  assert.deepEqual(result.action, { type: "navigate", to: "/cybertoolkit" });
+});
+
 test("github returns the open action for the GitHub profile", () => {
   const result = parseCommand("github", ctx());
   assert.deepEqual(result.action, { type: "open", href: "https://github.com/Pichara" });

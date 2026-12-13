@@ -62,8 +62,6 @@ export type CommandContext = {
   data: PortfolioData;
 };
 
-const CYBERTOOLKIT_URL = "https://github.com/Pichara/CyberToolKit";
-
 const text = (text: string): TerminalLine => ({ kind: "text", text });
 const link = (label: string, href: string, internal = false): TerminalLine => ({
   kind: "link",
@@ -238,8 +236,9 @@ export function parseCommand(raw: string, context: CommandContext): CommandResul
         [
           text("CyberToolKit — my pentesting toolkit: Nmap, Wireshark, Burp, ffuf, Nuclei,"),
           text("Nessus, Hashcat, John, Metasploit and Frida in one place. Defensive + offensive."),
+          text("Opening the CyberToolKit page…"),
         ],
-        { type: "open", href: CYBERTOOLKIT_URL },
+        { type: "navigate", to: "/cybertoolkit" },
       );
 
     case "open": {
