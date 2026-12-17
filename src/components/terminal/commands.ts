@@ -86,7 +86,6 @@ export const COMMANDS: { name: string; description: string }[] = [
   { name: "github", description: "open the GitHub profile" },
   { name: "linkedin", description: "open the LinkedIn profile" },
   { name: "studio", description: "open the Diagram Studio" },
-  { name: "cybertoolkit", description: "about the pentesting toolkit" },
   { name: "open", description: "open a target — `open <studio|github|linkedin|project>`" },
   { name: "echo", description: "print text back" },
   { name: "date", description: "current date and time" },
@@ -229,16 +228,6 @@ export function parseCommand(raw: string, context: CommandContext): CommandResul
           text("No backend, no account. Opening it now…"),
         ],
         { type: "navigate", to: "/diagram" },
-      );
-
-    case "cybertoolkit":
-      return result(
-        [
-          text("CyberToolKit — my pentesting toolkit: Nmap, Wireshark, Burp, ffuf, Nuclei,"),
-          text("Nessus, Hashcat, John, Metasploit and Frida in one place. Defensive + offensive."),
-          text("Opening the CyberToolKit page…"),
-        ],
-        { type: "navigate", to: "/cybertoolkit" },
       );
 
     case "open": {

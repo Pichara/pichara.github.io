@@ -79,21 +79,24 @@ The diagram editor is a **self-contained feature module** under `src/PicharaStud
 - Is integrated via routing — the portfolio renders at `/` and the editor at `/diagram`.
 
 Mini tools live in the self-contained `src/MiniTools/` feature module. The
-JWT Inspector is lazy-loaded at `/tools/jwt` and its portfolio card is
-configured in the `tools` array in `src/data.ts`. Token decoding and optional
-HS256 verification run in the browser. Keep the pasted token and signing
+JWT Inspector is lazy-loaded at `/tools/jwt`. Its portfolio card is
+configured in the `tools` array in `src/data.ts`, but the home Tools section
+(`src/components/Tools.tsx`) is currently not rendered — the route stays
+live. Token decoding and optional HS256 verification run in the browser. Keep the pasted token and signing
 secret in memory for the active inspector session.
 
-The Games project opens the lazy-loaded hub at `/Games`. Dedicated pages
-in `src/Games/games/` provide Snake, 2048, Tetris, Memory, and Typing Test.
+The Games project opens the lazy-loaded hub at `/Games`. Its home-page card
+is currently hidden (`hidden: true` in `src/data.ts`); the route stays live.
+Dedicated pages in `src/Games/games/` provide Snake, 2048, Tetris, Memory, and Typing Test.
 The module shares its page layout, effects, input hooks, and score storage.
 Pure rules live in `services/`. Each game's best score is stored separately
 in browser LocalStorage and displayed on the hub. Motion handles shared UI
 transitions and leaves the game rules and simulation independent of React.
 
-The career timeline is the lazy-loaded page at `/timeline` in the
-self-contained `src/Timeline/` module. It reads the `timeline` and
-`projects` arrays from `src/data.ts` — it never duplicates entry data — and
+The career timeline lives in the self-contained `src/Timeline/` module. Its
+`/timeline` route is currently unregistered and unlinked (hidden from the
+public site pending a refactor); the module and its tests stay in the repo.
+It reads the `timeline` and `projects` arrays from `src/data.ts` — it never duplicates entry data — and
 normalizes them into one unified entry list (`src/Timeline/data.ts`):
 work/leadership entries are the `main` line, education/certification entries
 are `study/<slug>` side branches, and `projects` entries hang off the

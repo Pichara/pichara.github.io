@@ -94,13 +94,6 @@ const PROJECTS_FIXTURE = [
     internal: true
   },
   {
-    name: "CyberToolKit",
-    description: "Defensive and offensive pentesting desktop app.",
-    stack: ["Electron", "TypeScript", "C#", "Python"],
-    link: "/cybertoolkit",
-    internal: true
-  },
-  {
     name: "Sistema VidaViva",
     description: "Desktop platform for patient registration.",
     stack: ["Python", "Kivy", "Local storage"],
@@ -214,7 +207,7 @@ test("projects with no anchor are flagged, not placed or guessed", () => {
   const { entries, unplacedProjects } = normalized();
   assert.deepEqual(
     unplacedProjects.map((project) => project.name),
-    ["Pichara Diagram Studio", "Games", "CyberToolKit", "AutoHighlights"]
+    ["Pichara Diagram Studio", "Games", "AutoHighlights"]
   );
   for (const name of unplacedProjects.map((project) => project.name)) {
     assert.equal(
@@ -349,14 +342,14 @@ test("graph layout: overlapping branches take distinct lanes", () => {
   assert.ok(rows.every((row) => row.laneCount === 3));
 });
 
-test("the /timeline route is lazy-loaded in main.tsx", () => {
-  assert.match(mainTsx, /lazy\(\(\) => import\("\.\/Timeline"\)\)/);
-  assert.match(mainTsx, /path="\/timeline"/);
+test("the /timeline route is not registered while the page is hidden", () => {
+  assert.doesNotMatch(mainTsx, /import\("\.\/Timeline"\)/);
+  assert.doesNotMatch(mainTsx, /path="\/timeline"/);
 });
 
-test("the Experience section links to the full timeline page", () => {
-  assert.match(experienceTsx, /to="\/timeline"/);
-  assert.match(experienceTsx, /View the full timeline/);
+test("the Experience section does not link to the hidden timeline page", () => {
+  assert.doesNotMatch(experienceTsx, /to="\/timeline"/);
+  assert.doesNotMatch(experienceTsx, /View the full timeline/);
 });
 
 test("the page reads its entries from src/data.ts, it does not duplicate them", () => {
@@ -392,7 +385,6 @@ test("the real data.ts timeline has the six entries the normalization expects", 
   for (const name of [
     "Pichara Diagram Studio",
     "Games",
-    "CyberToolKit",
     "Sistema VidaViva",
     "AutoHighlights",
     "ConHacks 2025 – AI Lab Report Analyzer"

@@ -42,7 +42,7 @@ export default function Projects() {
         description="A selection of my current projects—from developer tools to applied AI and useful systems."
       />
       <div className="projects-grid">
-        {projects.map((project, index) => (
+        {projects.filter((project) => !project.hidden).map((project, index) => (
           <article className="project-card" key={project.name} data-reveal>
             <ProjectLink
               internal={project.internal}

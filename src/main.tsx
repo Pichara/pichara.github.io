@@ -12,8 +12,6 @@ const DiagramStudio = lazy(
 );
 const JwtInspector = lazy(() => import("./MiniTools"));
 const Games = lazy(() => import("./Games"));
-const CyberToolKitPage = lazy(() => import("./CyberToolKit"));
-const TimelinePage = lazy(() => import("./Timeline"));
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -58,22 +56,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           element={
             <Suspense fallback={<div className="studio-loading" role="status">Loading games…</div>}>
               <Games />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/cybertoolkit"
-          element={
-            <Suspense fallback={<div className="studio-loading" role="status">Loading CyberToolKit…</div>}>
-              <CyberToolKitPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/timeline"
-          element={
-            <Suspense fallback={<div className="studio-loading" role="status">Loading timeline…</div>}>
-              <TimelinePage />
             </Suspense>
           }
         />
