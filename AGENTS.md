@@ -93,10 +93,15 @@ Pure rules live in `services/`. Each game's best score is stored separately
 in browser LocalStorage and displayed on the hub. Motion handles shared UI
 transitions and leaves the game rules and simulation independent of React.
 
-The career timeline lives in the self-contained `src/Timeline/` module. Its
-`/timeline` route is currently unregistered and unlinked (hidden from the
-public site pending a refactor); the module and its tests stay in the repo.
-It reads the `timeline` and `projects` arrays from `src/data.ts` — it never duplicates entry data — and
+The home page Experience section (`src/components/Experience.tsx`) renders
+Rodrigo's history as a git-style branch tree (2018 → today, lanes for main /
+work / college / projects-community, fork and merge curves). The event list
+and pure lane layout live in `src/components/historyTree.ts`; descriptions
+are pulled from the `timeline` array in `src/data.ts` by org name, never
+duplicated. The older career timeline module in `src/Timeline/` is separate:
+its `/timeline` route is currently unregistered and unlinked (hidden from
+the public site pending a refactor); the module and its tests stay in the repo.
+The Timeline module reads the `timeline` and `projects` arrays from `src/data.ts` — it never duplicates entry data — and
 normalizes them into one unified entry list (`src/Timeline/data.ts`):
 work/leadership entries are the `main` line, education/certification entries
 are `study/<slug>` side branches, and `projects` entries hang off the

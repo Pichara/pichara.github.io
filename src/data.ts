@@ -74,7 +74,7 @@ export const timeline = [
     title: "Python Developer",
     org: "Vida Viva",
     location: "Brazil",
-    period: "Jan 2023 – Jun 2023",
+    period: "2022 – Jun 2023",
     description:
       "Built a patient and materials registration system using Python. Replaced paper-based workflows, improved data reliability, and delivered an app that supports 400+ users.",
     type: "work"
