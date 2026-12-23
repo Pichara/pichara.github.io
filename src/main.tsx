@@ -24,7 +24,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             <ErrorBoundary>
               <Suspense
                 fallback={
-                  <div className="studio-loading">
+                  <div className="studio-loading" role="status">
                     Loading Pichara Studio…
                   </div>
                 }

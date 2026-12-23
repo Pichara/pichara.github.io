@@ -25,7 +25,7 @@ function ProjectLink({ internal, to, className, ariaLabel, children }: ProjectLi
     );
   }
   return (
-    <a className={className} href={to} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel}>
+    <a className={className} href={to} target="_blank" rel="noopener noreferrer" aria-label={`${ariaLabel} (opens in new tab)`}>
       {children}
     </a>
   );
@@ -76,7 +76,7 @@ export default function Projects() {
       <div className="more-work" data-reveal>
         <p>More experiments, tools, and learning projects live on GitHub.</p>
         <a href="https://github.com/Pichara?tab=repositories" target="_blank" rel="noopener noreferrer">
-          Explore all repositories <IconArrowUpRight className="button-icon" />
+          Explore all repositories<span className="sr-only"> (opens in new tab)</span> <IconArrowUpRight className="button-icon" />
         </a>
       </div>
     </section>

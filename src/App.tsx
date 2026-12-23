@@ -51,7 +51,7 @@ export default function App() {
       <div className="site-content">
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader rainEnabled={rainEnabled} onToggleRain={() => setRainEnabled((enabled) => !enabled)} />
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Hero />
           <div className="content-sections">
             <About />

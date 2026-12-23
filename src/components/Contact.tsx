@@ -15,8 +15,8 @@ export default function Contact() {
             {profile.email} <IconArrowUpRight className="button-icon" />
           </a>
           <div className="contact-links">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer"><IconGithub className="social-icon" /> GitHub ↗</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><IconLinkedIn className="social-icon" /> LinkedIn ↗</a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer"><IconGithub className="social-icon" /> GitHub ↗<span className="sr-only"> (opens in new tab)</span></a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><IconLinkedIn className="social-icon" /> LinkedIn ↗<span className="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
         <form className="contact-form" action="https://formspree.io/f/xzdjjglw" method="POST">

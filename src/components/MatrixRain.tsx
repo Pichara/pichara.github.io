@@ -18,10 +18,22 @@ export default function MatrixRain({ enabled }: MatrixRainProps) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !enabled) return;
+    if (!canvas) return;
 
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) return;
+
+    if (!enabled) {
+      // Toggling off must not freeze the last frame on screen. The
+      // canvas is opaque (alpha: false), so clearRect would paint
+      // black; fill with the rain's own background color instead,
+      // which matches the page background — no flash, no rain.
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.globalAlpha = 1;
+      context.fillStyle = "#030b07";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
 
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches) return;
@@ -71,7 +83,8 @@ export default function MatrixRain({ enabled }: MatrixRainProps) {
 
       context.fillStyle = "rgba(3, 11, 7, 0.21)";
       context.fillRect(0, 0, window.innerWidth, window.innerHeight);
-      context.font = `600 ${fontSize}px "IBM Plex Mono", monospace`;
+      // context.font is set in resize() and nothing changes it
+      // between frames, so it is not re-set here.
       advanceRainColumns(columns, delta, rows);
 
       for (const column of columns) {
@@ -92,14 +105,24 @@ export default function MatrixRain({ enabled }: MatrixRainProps) {
       context.globalAlpha = 1;
     };
 
+    // Debounced: on mobile, scrolling shows/hides the URL bar and
+    // fires resize repeatedly — resetting the rain on every event
+    // makes it restart mid-scroll. Wait for the size to settle.
+    let resizeTimer = 0;
+    const scheduleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    };
+
     resize();
-    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("resize", scheduleResize, { passive: true });
     raf = window.requestAnimationFrame(paint);
 
     return () => {
       disposed = true;
       window.cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", scheduleResize);
     };
   }, [enabled]);
 

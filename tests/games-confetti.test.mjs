@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { celebrateBest, celebrateWin, shouldCelebrate } from "../src/Games/utils/confetti.ts";
@@ -40,4 +41,12 @@ test("celebrations never throw without a browser", () => {
     celebrateWin();
     celebrateBest();
   });
+});
+
+test("canvas-confetti loads lazily at celebration time, not with the game chunk", () => {
+  const source = readFileSync(new URL("../src/Games/utils/confetti.ts", import.meta.url), "utf8");
+  // A type-only import is erased at build time; any other static import
+  // would pull the library back into the chunk downloaded on game open.
+  assert.doesNotMatch(source, /^import\s+(?!type\b)[^;]*from\s+"canvas-confetti"/m);
+  assert.match(source, /import\("canvas-confetti"\)/);
 });

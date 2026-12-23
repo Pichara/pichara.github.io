@@ -193,7 +193,10 @@ export default function Terminal() {
     }
 
     if (event.key === "Tab") {
-      event.preventDefault();
+      // Shift+Tab always moves focus backwards; never trap it for completion.
+      if (event.shiftKey) {
+        return;
+      }
       // Complete the first word only; arguments are left alone.
       const [firstWord, ...rest] = value.split(/\s+/);
       if (rest.length > 0 || firstWord === "") {
@@ -209,6 +212,9 @@ export default function Terminal() {
       if (matches.length === 0) {
         return;
       }
+      // Only swallow Tab when a completion actually applies, so keyboard
+      // users can always Tab out of the terminal otherwise.
+      event.preventDefault();
       const nextTabIndex = tabMatches === matches ? (tabIndex + 1) % matches.length : 0;
       setTabMatches(matches);
       setTabIndex(nextTabIndex);

@@ -15,7 +15,7 @@
  * the full width. See DiagramStudio.css for the breakpoint rules.
  */
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Toolbar from "./toolbar/Toolbar";
 import ShapeLibrary from "./sidebar/ShapeLibrary";
 import DiagramCanvas from "./canvas/DiagramCanvas";
@@ -35,6 +35,14 @@ import {
 import "./DiagramStudio.css";
 
 export default function DiagramStudio() {
+  // Same title pattern as the JWT Inspector: name the tab while the
+  // editor is open, restore the previous title on the way out.
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "Pichara Diagram Studio — Pichara.io";
+    return () => { document.title = previousTitle; };
+  }, []);
+
   const { saveFailed } = useDiagramPersistence();
   // Shortcuts dialog state lives here so both the "?" key (handled by
   // the hook) and the toolbar "?" button can open it. Stable callback
@@ -83,6 +91,7 @@ export default function DiagramStudio() {
 
   return (
     <div className="studio-root">
+      <h1 className="sr-only">Pichara Diagram Studio</h1>
       <Toolbar
         saveFailed={saveFailed}
         mobilePanel={mobilePanel}

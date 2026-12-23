@@ -338,6 +338,11 @@
 
 .format-popup:focus {
   outline: none;
+  border-color: #80fba6;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    0 0 24px var(--matrix-glow),
+    0 0 0 2px rgba(70, 190, 93, 0.25);
 }
 
 /* One control group inside the strip (shape controls, connection

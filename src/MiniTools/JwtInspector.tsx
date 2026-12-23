@@ -69,8 +69,8 @@ export default function JwtInspector() {
     <main className="min-h-dvh bg-[#030a07] bg-[radial-gradient(ellipse_at_top,_#0d2718,_transparent_45rem)]">
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-7 sm:px-8 sm:pt-10">
         <nav aria-label="Tools" className="mb-7 sm:mb-9">
-          <Link to="/#tools" className="inline-flex items-center gap-2 rounded text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-soft)]">
-            <span aria-hidden="true">←</span> Back to tools
+          <Link to="/#projects" className="inline-flex items-center gap-2 rounded text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-soft)]">
+            <span aria-hidden="true">←</span> Back to projects
           </Link>
         </nav>
         <header className="mb-6 sm:mb-8">

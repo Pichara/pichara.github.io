@@ -27,11 +27,11 @@ export default function Hero() {
         </div>
         <div className="hero-social">
           <span className="social-label">FIND ME ON</span>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer"><IconGithub className="social-icon" /> GitHub</a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><IconLinkedIn className="social-icon" /> LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer"><IconGithub className="social-icon" /> GitHub<span className="sr-only"> (opens in new tab)</span></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><IconLinkedIn className="social-icon" /> LinkedIn<span className="sr-only"> (opens in new tab)</span></a>
         </div>
       </div>
-      <div className="terminal-frame" data-reveal aria-label="Development focus">
+      <div className="terminal-frame" data-reveal>
         <div className="terminal-top">
           <div className="terminal-lights" aria-hidden="true"><span /><span /><span /></div>
           <span>~/pichara/portfolio</span>
